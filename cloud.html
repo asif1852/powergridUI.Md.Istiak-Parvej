@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f4b">
+  <title>Government Cloud Drive — Sign in</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #17243a;
+      background: #f3f7fc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --navy: #0b1f4b;
+      --blue: #1664a3;
+      --sky: #38a8dd;
+      --green: #15945d;
+      --muted: #627187;
+      --line: #dce5ef;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(86, 162, 219, .12), transparent 54%),
+        #f3f7fc;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      background: var(--navy);
+      color: #f6f9ff;
+      box-shadow: 0 3px 14px rgba(8, 24, 57, .15);
+    }
+
+    .header-inner {
+      width: min(1240px, calc(100% - 48px));
+      min-height: 88px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .government-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .government-mark {
+      width: 52px;
+      height: 52px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.82);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.1);
+    }
+
+    .government-mark svg { width: 32px; height: 24px; }
+    .government-copy strong { display: block; font-size: 15px; font-weight: 650; letter-spacing: .01em; }
+    .government-copy span { display: block; margin-top: 4px; color: #b9c9e2; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+    .agency-brands {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 4vw, 52px);
+    }
+
+    .agency-brand {
+      min-width: 116px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #b7d5f1;
+    }
+
+    .agency-brand strong { display: block; color: #f1f7ff; font-size: 20px; letter-spacing: .11em; }
+    .agency-brand span { display: block; margin-top: 3px; color: #aac3df; font-size: 9px; line-height: 1.35; letter-spacing: .09em; text-transform: uppercase; }
+    .agency-brand svg { width: 32px; height: 32px; flex: none; fill: none; stroke: #43b9ae; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .agency-brand.bcc strong { font-size: 18px; letter-spacing: .07em; }
+
+    main {
+      width: 100%;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vh, 30px) 24px;
+    }
+
+    .login-shell {
+      width: min(1040px, 100%);
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, .92fr);
+      overflow: hidden;
+      border: 1px solid rgba(210, 223, 239, .9);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(28, 57, 91, .14), 0 4px 14px rgba(28, 57, 91, .05);
+    }
+
+    .welcome-panel {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(32px, 3.5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(87, 190, 229, .38), transparent 24%),
+        linear-gradient(145deg, #123f76 0%, #0d2f61 53%, #0b214d 100%);
+    }
+
+    .welcome-panel::before,
+    .welcome-panel::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      border: 1px solid rgba(179, 218, 249, .12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .welcome-panel::before { width: 390px; height: 390px; right: -210px; bottom: -180px; }
+    .welcome-panel::after { width: 270px; height: 270px; right: -150px; bottom: -120px; }
+
+    .cloud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cloud-icon {
+      width: 66px;
+      height: 54px;
+      flex: none;
+      filter: drop-shadow(0 8px 10px rgba(2, 13, 35, .2));
+    }
+
+    .cloud-wordmark { line-height: 1; }
+    .cloud-wordmark span { display: block; color: #8bdcff; font-size: 10px; font-weight: 750; letter-spacing: .17em; }
+    .cloud-wordmark strong { display: block; margin-top: 5px; color: #fff; font-size: 23px; font-weight: 750; letter-spacing: .035em; }
+    .cloud-wordmark em { display: block; margin-top: 4px; color: #a7c7e9; font-size: 11px; font-style: normal; font-weight: 600; letter-spacing: .22em; }
+
+    .welcome-copy { max-width: 410px; margin: 32px 0 24px; }
+    .eyebrow { margin: 0 0 15px; color: #8fd7f4; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .welcome-copy h1 { max-width: 390px; margin: 0; font-size: clamp(30px, 4vw, 43px); font-weight: 650; letter-spacing: -.035em; line-height: 1.12; }
+    .welcome-copy p:last-child { max-width: 365px; margin: 18px 0 0; color: #c9d9ed; font-size: 15px; line-height: 1.75; }
+
+    .access-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d5e5f7;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .access-note svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #8ce2bd; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .login-panel {
+      padding: 38px clamp(30px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-heading { margin-bottom: 22px; }
+    .login-heading .eyebrow { margin-bottom: 10px; color: #2381b8; }
+    .login-heading h2 { margin: 0; color: #162640; font-size: 29px; font-weight: 650; letter-spacing: -.035em; }
+    .login-heading p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .field { margin-top: 16px; }
+    .field label { display: block; margin-bottom: 8px; color: #273851; font-size: 13px; font-weight: 650; }
+    .input-wrap { position: relative; }
+    .input-wrap>svg { position: absolute; top: 50%; left: 15px; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: #8190a4; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+    .input-wrap input {
+      width: 100%;
+      height: 49px;
+      padding: 0 46px;
+      border: 1px solid #d5dfeb;
+      border-radius: 10px;
+      outline: none;
+      background: #fbfcfe;
+      color: #1c2a3f;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .input-wrap input::placeholder { color: #8996a8; }
+    .input-wrap input:hover { border-color: #9eb4cc; }
+    .input-wrap input:focus { border-color: #2681bf; background: #fff; box-shadow: 0 0 0 4px rgba(38, 129, 191, .13); }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 8px;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #49617e;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover { background: #edf4fa; color: #155e91; }
+    .password-toggle:focus-visible,.text-link:focus-visible,.support-links a:focus-visible { outline: 3px solid #65b8e4; outline-offset: 3px; }
+
+    .form-options { margin: 15px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .remember-option { display: inline-flex; align-items: center; gap: 9px; color: #53637a; font-size: 13px; cursor: pointer; }
+    .remember-option input { width: 16px; height: 16px; margin: 0; accent-color: #1779b5; }
+    .text-link { color: #176fa8; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .text-link:hover { color: #104c7b; text-decoration: underline; text-underline-offset: 3px; }
+
+    .sign-in-button {
+      width: 100%;
+      min-height: 49px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(100deg, #1478b5, #138f9b);
+      box-shadow: 0 8px 18px rgba(20, 120, 181, .2);
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .sign-in-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sign-in-button:hover { transform: translateY(-1px); box-shadow: 0 11px 22px rgba(20, 120, 181, .27); filter: saturate(1.08); }
+    .sign-in-button:active { transform: translateY(0); }
+    .sign-in-button:focus-visible { outline: 3px solid #65b8e4; outline-offset: 3px; }
+
+    .form-status { min-height: 18px; margin: 10px 0 0; color: #9b3b32; font-size: 12px; line-height: 1.55; }
+    .form-footnote { margin: 8px 0 0; color: #748196; font-size: 11px; line-height: 1.6; text-align: center; }
+    .form-footnote svg { width: 13px; height: 13px; margin: 0 4px -2px 0; fill: none; stroke: #64806f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .site-footer {
+      padding: 21px 24px 18px;
+      border-top: 1px solid #e1e9f1;
+      background: rgba(255,255,255,.8);
+      color: #64748a;
+      text-align: center;
+    }
+
+    .support-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 0; }
+    .support-links a { padding: 0 13px; border-right: 1px solid #cad4e0; color: #4e627b; font-size: 12px; text-decoration: none; }
+    .support-links a:last-child { border-right: 0; }
+    .support-links a:hover { color: #116ea8; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-status { min-height: 16px; margin: 8px 0 0; color: #61728a; font-size: 11px; }
+    .copyright { margin: 5px 0 0; color: #66758a; font-size: 12px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { width: min(100% - 32px, 600px); min-height: 76px; gap: 14px; }
+      .government-mark { width: 46px; height: 46px; }
+      .government-copy strong { font-size: 13px; }
+      .government-copy span { font-size: 9px; }
+      .agency-brands { gap: 15px; }
+      .agency-brand { min-width: 0; gap: 7px; }
+      .agency-brand strong { font-size: 16px; }
+      .agency-brand span { max-width: 90px; font-size: 8px; }
+      .agency-brand svg { width: 27px; height: 27px; }
+      .login-shell { max-width: 560px; grid-template-columns: 1fr; }
+      .welcome-panel { min-height: 310px; padding: 34px clamp(26px, 7vw, 48px); }
+      .welcome-copy { margin: 34px 0 20px; }
+      .welcome-copy h1 { max-width: 450px; font-size: 34px; }
+      .welcome-copy p:last-child { margin-top: 12px; }
+      .access-note { margin-top: 4px; }
+      .login-panel { padding: 38px clamp(26px, 7vw, 48px) 40px; }
+      .site-footer { padding-right: 16px; padding-left: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner { width: calc(100% - 28px); min-height: 68px; gap: 10px; }
+      .government-brand { gap: 9px; }
+      .government-mark { width: 39px; height: 39px; }
+      .government-mark svg { width: 26px; height: 20px; }
+      .government-copy strong { max-width: 130px; font-size: 11px; line-height: 1.35; }
+      .government-copy span { max-width: 130px; margin-top: 2px; font-size: 7px; letter-spacing: .05em; }
+      .agency-brands { gap: 10px; }
+      .agency-brand { gap: 5px; }
+      .agency-brand strong { font-size: 13px; }
+      .agency-brand span { max-width: 60px; font-size: 6px; letter-spacing: .04em; }
+      .agency-brand svg { width: 21px; height: 21px; }
+      .agency-brand.bcc strong { font-size: 13px; }
+      main { padding: 20px 14px 26px; }
+      .login-shell { border-radius: 18px; }
+      .welcome-panel { min-height: 285px; padding: 27px 23px; }
+      .cloud-icon { width: 52px; height: 44px; }
+      .cloud-wordmark strong { font-size: 19px; }
+      .cloud-wordmark span { font-size: 8px; }
+      .cloud-wordmark em { font-size: 9px; }
+      .welcome-copy { margin: 28px 0 19px; }
+      .welcome-copy h1 { font-size: 30px; }
+      .welcome-copy p:last-child { font-size: 13px; }
+      .access-note { font-size: 11px; }
+      .login-panel { padding: 30px 23px 28px; }
+      .login-heading { margin-bottom: 23px; }
+      .login-heading h2 { font-size: 26px; }
+      .form-options { align-items: flex-start; }
+      .remember-option,.text-link { font-size: 12px; }
+      .support-links a { padding: 0 9px; font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="government-brand" href="#main" aria-label="Government of Bangladesh">
+        <span class="government-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 30">
+            <rect x="1" y="2" width="38" height="26" rx="3" fill="#087b48"/>
+            <circle cx="21" cy="15" r="7" fill="#e52b39"/>
+          </svg>
+        </span>
+        <span class="government-copy">
+          <strong>Government of Bangladesh</strong>
+          <span>People's Republic of Bangladesh</span>
+        </span>
+      </a>
+      <div class="agency-brands" aria-label="Partner agencies">
+        <div class="agency-brand">
+          <div><strong>NDC</strong><span>National Data Centre<br>Bangladesh</span></div>
+        </div>
+        <div class="agency-brand bcc">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 7h22v15H7zM11 11h22v15H11zM4 29h19M13 26v3"/></svg>
+          <div><strong>BCC</strong><span>Bangladesh Computer<br>Council</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="login-shell" aria-label="Government Cloud Drive sign in">
+      <div class="welcome-panel">
+        <div class="cloud-brand" aria-label="Government Cloud Drive">
+          <svg class="cloud-icon" viewBox="0 0 72 56" aria-hidden="true">
+            <path d="M19 46h37a13 13 0 0 0 1-26 20 20 0 0 0-38-4A15 15 0 0 0 19 46Z" fill="#f3f8ff"/>
+            <path d="M15 50h39a12 12 0 0 0 .8-24 19 19 0 0 0-36-3A14 14 0 0 0 15 50Z" fill="#32b2e3"/>
+          </svg>
+          <span class="cloud-wordmark">
+            <span>GOVERNMENT</span>
+            <strong>CLOUD DRIVE</strong>
+            <em>BANGLADESH</em>
+          </span>
+        </div>
+
+        <div class="welcome-copy">
+          <p class="eyebrow">Government workspace</p>
+          <h1>Your work, connected.</h1>
+          <p>Sign in to access your Government Cloud Drive workspace and continue working with your files.</p>
+        </div>
+
+        <div class="access-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>For authorized government users</span>
+        </div>
+      </div>
+
+      <div class="login-panel">
+        <div class="login-heading">
+          <p class="eyebrow">Welcome back</p>
+          <h2>Sign in to your account</h2>
+          <p>Enter your government email and password to continue.</p>
+        </div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              <input id="email" name="email" type="email" placeholder="name@organization.gov.bd" autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+              <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-option"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+            <a class="text-link" href="#" data-resource="Password reset">Forgot password?</a>
+          </div>
+
+          <button class="sign-in-button" type="submit">
+            <span>Sign in</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-footnote">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Your sign-in details stay in this browser preview and are not sent.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="support-links" aria-label="Help and resources">
+      <a href="#" data-resource="Support Portal">Support Portal</a>
+      <a href="#" data-resource="Service Catalog">Service Catalog</a>
+      <a href="#" data-resource="Email">Email</a>
+      <a href="#" data-resource="Download Client Apps">Download Client Apps</a>
+      <a href="#" data-resource="User Manual">User Manual</a>
+      <a href="#" data-resource="FAQ">FAQ</a>
+    </nav>
+    <p class="footer-status" id="footer-status" role="status" aria-live="polite"></p>
+    <p class="copyright">© 2026, Bangladesh Computer Council</p>
+  </footer>
+
+  <script>
+    (function () {
+      var password = document.getElementById('password');
+      var passwordToggle = document.getElementById('password-toggle');
+      var form = document.getElementById('login-form');
+      var formStatus = document.getElementById('form-status');
+      var footerStatus = document.getElementById('footer-status');
+
+      passwordToggle.addEventListener('click', function () {
+        var showPassword = password.type === 'password';
+        password.type = showPassword ? 'text' : 'password';
+        passwordToggle.textContent = showPassword ? 'Hide' : 'Show';
+        passwordToggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+        passwordToggle.setAttribute('aria-pressed', String(showPassword));
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        formStatus.textContent = 'Authentication is not connected in this preview. Your credentials were not sent.';
+      });
+
+      document.querySelectorAll('[data-resource]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          footerStatus.textContent = link.getAttribute('data-resource') + ' is not connected in this preview.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
